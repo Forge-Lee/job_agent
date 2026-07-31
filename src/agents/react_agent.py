@@ -50,12 +50,51 @@ class ReActAgent:
             try:
                 decision = parse_llm_json_response(response)
             except Exception as e:
+                if observations:
+                    fallback_prompt = f"""
+            The ReAct agent received an invalid JSON decision from the LLM, but tool observations are available.
+
+            User request:
+            {user_request}
+
+            Completed actions:
+            {json.dumps(completed_actions, indent=2, default=str)}
+
+            Observations:
+            {self._format_observations(observations)}
+
+            Invalid raw LLM response:
+            {response}
+
+            Write a concise final answer based only on the observations.
+            The answer should:
+            - summarize the job analysis,
+            - mention whether the application was saved if supported by observations,
+            - compare with retrieved memory results if available,
+            - provide a prioritization recommendation.
+            Do not mention JSON parsing errors unless they prevent answering.
+            Return plain text only.
+            """
+                    fallback_answer = self.llm_client.generate_text(fallback_prompt)
+
+                    return {
+                        "final_answer": fallback_answer,
+                        "error": str(e),
+                        "raw_response": response,
+                        "observations": observations,
+                        "steps_used": step + 1,
+                        "completed_actions": completed_actions,
+                        "stopped_reason": "parse_error_fallback_answer",
+                    }
+
                 return {
                     "final_answer": "The agent failed to parse the LLM decision.",
                     "error": str(e),
                     "raw_response": response,
                     "observations": observations,
+                    "steps_used": step + 1,
                     "completed_actions": completed_actions,
+                    "stopped_reason": "parse_error_no_observations",
                 }
 
             if "final_answer" in decision:

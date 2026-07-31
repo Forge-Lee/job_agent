@@ -201,7 +201,7 @@ The project now supports an end-to-end job application workflow:
 
 The Streamlit app supports an end-to-end job application workflow: resume parsing, JD analysis, application tracking, memory retrieval, and ReAct-based multi-step reasoning.
 
-TBA
+Video demo: https://drive.google.com/file/d/1esUKIsCuKqV9EU48AhRSLyjlZVBMsb3Y/view?usp=sharing
 
 ### Key Screenshots
 

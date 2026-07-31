@@ -11,7 +11,24 @@ class ApplicationTracker:
     def load_applications(self, path: str) -> list[dict]:
         if not os.path.isfile(path):
             return []
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+
+        content = Path(path).read_text(encoding="utf-8").strip()
+
+        # Handle empty file
+        if not content:
+            return []
+
+        try:
+            data = json.loads(content)
+        except json.JSONDecodeError:
+            return []
+
+        
+        if isinstance(data, list):
+            return data
+
+        # If JSON is valid but not the expected shape
+        return []
 
     def save_applications(self, applications: list[dict]) -> None:
         ''' format

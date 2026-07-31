@@ -34,6 +34,8 @@ job_agent_optimization_timeline.md
 job_agent_optimization_timeline.pdf
 docs/ai_job_agent_final_test_checklist.pdf
 docs/ai_job_agent_final_test_checklist_edited.pdf
+docs/simulated_jd.txt
+data/demo_applications.json
 
 # IDE
 .vscode/
